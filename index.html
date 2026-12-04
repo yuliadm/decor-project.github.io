@@ -7,6 +7,89 @@
 <meta name="keywords" content="DECOR project">
 <title>DECOR project</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+<!-- plotting -->
+<style>
+  .terrain-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 28px;
+    border: 1px solid #dce3ed;
+    border-radius: 16px;
+    background: #f8fafc;
+    font-family: system-ui, sans-serif;
+  }
+
+  .terrain-section h2 {
+    margin-top: 0;
+    color: #172a46;
+    font-size: 1.8rem;
+  }
+
+  .terrain-description {
+    color: #526174;
+    line-height: 1.7;
+    max-width: 850px;
+  }
+
+  .terrain-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+  }
+
+  .terrain-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #234f83;
+    color: white;
+    border: none;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .terrain-button:hover {
+    background: #16385f;
+    color: white;
+  }
+
+  .terrain-stage {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e8edf4;
+    overflow: hidden;
+  }
+
+  .terrain-placeholder {
+    text-align: center;
+    padding: 32px 18px;
+    color: #526174;
+  }
+
+  .terrain-frame {
+    display: block;
+    width: 100%;
+    height: 850px;
+    border: none;
+    background: white;
+  }
+
+  @media (max-width: 768px) {
+    .terrain-section {
+      margin: 30px 12px;
+      padding: 16px;
+    }
+
+    .terrain-frame {
+      height: 650px;
+    }
+  }
+</style>
+
 </head>
   
 <body>
