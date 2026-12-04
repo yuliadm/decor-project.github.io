@@ -1,0 +1,44 @@
+{
+  "purpose": "Visualization-first coarse Sim(3) registration, not survey accuracy or independently validated ground truth",
+  "method": "pca-icp",
+  "reference_frame": "ODM previously normalized display coordinates",
+  "omega_transform_formula": "omega_aligned_row = scale * (omega_original_converted_row @ rotation_row_matrix) + translation_row",
+  "scale": 0.7293123008653595,
+  "rotation_row_matrix": [
+    [
+      0.6899813531917788,
+      -0.7139613326141985,
+      -0.11910057841754032
+    ],
+    [
+      -0.5670045297941886,
+      -0.43084649966288013,
+      -0.7020521041355156
+    ],
+    [
+      0.4499239885141796,
+      0.5519334282864184,
+      -0.7020953605454772
+    ]
+  ],
+  "translation_row": [
+    -0.03694980891921307,
+    -0.055144716598241945,
+    -0.024089873182165326
+  ],
+  "pca_eigenvalues_odm": [
+    0.07192545035939052,
+    0.004510244810069784,
+    2.7319224853950743e-05
+  ],
+  "pca_eigenvalues_omega": [
+    0.13995467778970244,
+    0.006298458563535505,
+    3.363365047206539e-05
+  ],
+  "pca_initial_trimmed_symmetric_nn_rms": 0.0041034694219654775,
+  "final_trimmed_symmetric_nn_rms": 0.0036295039796633366,
+  "icp_iterations": 35,
+  "source_cloud_files": "/home/yuliadm/Documents/rcfs/robotics-codes-from-scratch.github.io/viewer3d_examples/data",
+  "warning": "ICP can settle on incorrect overlaps; PCA axes may flip/swap, especially for nearly planar/partial/symmetric clouds. Validate orientation and landmarks visually."
+}
