@@ -40,7 +40,8 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
 </head>
 <body>
   <h2>Terrain reconstruction — aligned ODM / VGGT-Ω</h2>
-  <p>Both clouds use the reference <code>*.txt.gz</code> format, registered offline using PCA and trimmed ICP.</p>
+  <p>Based on the original <code>viewer3d_examples/js/three.html</code> and its <code>Viewer3D</code> component.
+     Both clouds use the reference <code>*.txt.gz</code> format, registered offline using PCA and optionally trimmed ICP.</p>
   <div class="toolbar">
     <label><input id="showODM" type="checkbox" checked> ODM <span id="nODM"></span></label>
     <label><input id="showOmega" type="checkbox" checked> VGGT-Ω <span id="nOmega"></span></label>
@@ -57,6 +58,18 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
   <div id="viewer3d"></div>
   <p><small>Use left mouse to orbit, wheel to zoom, and right mouse to pan. For GitHub Pages, upload the four gzip files to <code>viewer3d_examples/data/</code> and this HTML to <code>viewer3d_examples/js/</code>.</small></p>
   <pre id="status" role="status" aria-live="polite">Initializing Viewer3D…</pre>
+
+  <script>
+    // Show initialization errors even if the ES module fails before executing.
+    window.addEventListener('error', (event) => {
+      const status = document.getElementById('status');
+      if (status) status.textContent += '\nJAVASCRIPT ERROR: ' + (event.message || 'Module failed to load — open browser Console');
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+      const status = document.getElementById('status');
+      if (status) status.textContent += '\nPROMISE ERROR: ' + (event.reason?.message || String(event.reason));
+    });
+  </script>
 
   <script type="module">
     import * as THREE from 'three';
@@ -80,6 +93,9 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
     };
     statusNode.textContent = 'Viewer3D initialized.';
 
+    // All four cloud files are stored next to ../js/ in ../data/.
+    const DATA_DIR = '../data';
+
     async function decompress(relativeUrl) {
       if (!('DecompressionStream' in window)) {
         throw new Error('This browser does not support DecompressionStream(gzip). Use an up-to-date Chrome/Firefox/Edge browser.');
@@ -92,16 +108,16 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
 
     async function getOptionalMetadata(prefix) {
       try {
-        const resp = await fetch(`../data/${prefix}_conversion.json`);
+        const resp = await fetch(`${DATA_DIR}/${prefix}_conversion.json`);
         return resp.ok ? await resp.json() : null;
       } catch { return null; }
     }
 
     async function loadCloud(d) {
       log(`Loading ${d.name} coordinates…`);
-      const coords = JSON.parse('[' + await decompress(`../data/${d.prefix}_points.txt.gz`) + ']');
+      const coords = JSON.parse('[' + await decompress(`${DATA_DIR}/${d.prefix}_points.txt.gz`) + ']');
       log(`Loading ${d.name} colors…`);
-      const colors = JSON.parse('[' + await decompress(`../data/${d.prefix}_colors.txt.gz`) + ']');
+      const colors = JSON.parse('[' + await decompress(`${DATA_DIR}/${d.prefix}_colors.txt.gz`) + ']');
       if (coords.length === 0 || coords.length % 3 !== 0 || coords.length !== colors.length) {
         throw new Error(`Invalid ${d.name} data: coordinates and colors must contain equal-length XYZ/RGB triples.`);
       }
@@ -169,7 +185,7 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
     document.getElementById('fit').addEventListener('click', fitCamera);
 
     try {
-      const response = await fetch('../data/alignment_report.json');
+      const response = await fetch(`${DATA_DIR}/alignment_report.json`);
       if (response.ok) {
         alignmentReport = await response.json();
         log(`Registration: ${alignmentReport.method}; RMS (trimmed display units): ${alignmentReport.final_trimmed_symmetric_nn_rms.toFixed(5)}`);
