@@ -143,7 +143,59 @@
 
 
 
+<!-- Two Point Clouds Side by Side (js) -->
 
+<section class="terrain-section" id="reconstruction">
+
+  <h2>3D Terrain Reconstruction — ODM vs. VGGT-Ω</h2>
+
+  <p class="terrain-description">
+    We investigate UAV-based 3D terrain reconstruction using
+    classical photogrammetry (OpenDroneMap) and neural
+    reconstruction (VGGT-Ω).
+
+    The interactive visualization below displays two
+    independently reconstructed point clouds, approximately
+    aligned using PCA and Iterative Closest Point (ICP).
+
+    Explore the terrain, switch between the reconstructions,
+    and compare their geometric coverage.
+  </p>
+
+  <div class="terrain-controls">
+    <a class="terrain-button"
+       href="viewer3d_examples/js/terrain_aligned.html"
+       target="_blank"
+       rel="noopener noreferrer">
+      Open full-screen viewer ↗
+    </a>
+  </div>
+
+  <div class="terrain-stage" id="terrain-stage">
+    <div class="terrain-placeholder">
+      <p>Explore the ODM and VGGT-Ω point clouds in 3D.</p>
+
+      <button
+        class="terrain-button"
+        id="load-terrain-viewer"
+        type="button">
+        Launch interactive 3D comparison
+      </button>
+    </div>
+  </div>
+
+  <p class="terrain-description">
+    Use the viewer controls to toggle individual point clouds,
+    compare them side by side, or examine their approximate
+    geometric alignment in overlay mode.
+  </p>
+
+</section>
+
+
+
+
+	
 
 
 	
