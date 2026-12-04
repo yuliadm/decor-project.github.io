@@ -39,16 +39,15 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
   </script>
 </head>
 <body>
-  <h2>Terrain reconstruction — aligned ODM / VGGT-Ω</h2>
-  <p>Based on the original <code>viewer3d_examples/js/three.html</code> and its <code>Viewer3D</code> component.
-     Both clouds use the reference <code>*.txt.gz</code> format, registered offline using PCA and optionally trimmed ICP.</p>
+  <h2>Terrain reconstruction — aligned ODM / VGGT-Ω point clouds</h2>
+  <p> Both clouds use the reference <code>*.txt.gz</code> format, registered offline using PCA and optionally trimmed ICP.</p>
   <div class="toolbar">
     <label><input id="showODM" type="checkbox" checked> ODM <span id="nODM"></span></label>
     <label><input id="showOmega" type="checkbox" checked> VGGT-Ω <span id="nOmega"></span></label>
     <label>Layout
       <select id="layout">
         <option value="side">Side by side (aligned directions)</option>
-        <option value="overlay">Overlay (approximate alignment)</option>
+        <option value="overlay" selected>Overlay (approximate alignment)</option>
       </select>
     </label>
     <label>Point size <input id="pointSize" type="range" min="1" max="6" step="0.5" value="2.0"><span id="pointSizeText">2.0</span> px</label>
