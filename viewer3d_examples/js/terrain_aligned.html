@@ -40,8 +40,7 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
 </head>
 <body>
   <h2>Terrain reconstruction — aligned ODM / VGGT-Ω</h2>
-  <p>Based on the original <code>viewer3d_examples/js/three.html</code> and its <code>Viewer3D</code> component.
-     Both clouds use the reference <code>*.txt.gz</code> format, registered offline using PCA and optionally trimmed ICP.</p>
+  <p>Both clouds use the reference <code>*.txt.gz</code> format, registered offline using PCA and trimmed ICP.</p>
   <div class="toolbar">
     <label><input id="showODM" type="checkbox" checked> ODM <span id="nODM"></span></label>
     <label><input id="showOmega" type="checkbox" checked> VGGT-Ω <span id="nOmega"></span></label>
@@ -93,7 +92,7 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
 
     async function getOptionalMetadata(prefix) {
       try {
-        const resp = await fetch(`../aligned/${prefix}_conversion.json`);
+        const resp = await fetch(`../data/${prefix}_conversion.json`);
         return resp.ok ? await resp.json() : null;
       } catch { return null; }
     }
