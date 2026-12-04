@@ -232,5 +232,30 @@
 	
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+<!--Script for the plot -->
+<script>
+  document.addEventListener("click", function (event) {
+
+    const button = event.target.closest("#load-terrain-viewer");
+
+    if (!button) return;
+
+    const stage = document.getElementById("terrain-stage");
+
+    if (!stage || stage.querySelector("iframe")) return;
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src = "viewer3d_examples/js/terrain_aligned.html";
+    iframe.className = "terrain-frame";
+
+    iframe.title = "Interactive 3D comparison of ODM and VGGT-Omega";
+
+    iframe.loading = "eager";
+
+    stage.replaceChildren(iframe);
+
+  });
+</script>
 </body>
 </html>
